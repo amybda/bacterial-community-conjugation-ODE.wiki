@@ -1,6 +1,6 @@
 ## Determining Species Number
 
- The model is initialised for a run using `ode_lotka(n_species)`.The parameter `n_species` is used to determine the number of species in the community, excluding the donor, recipient and transconjugants. Therefore, a value of `n_species = 1` would have 4 species total. The number of species determines how many linked ODE equations need to be solved, with the number of entries in $x(t)$ and the size of the interaction matrix.
+ The model is initialised for a run using `ode_lotka(n_species)`. The parameter `n_species` is used to determine the number of species in the community, excluding the donor, recipient and transconjugants. Therefore, a value of `n_species = 1` would have 4 species total. The number of species determines how many linked ODE equations need to be solved, with the number of entries in $x(t)$ and the size of the interaction matrix.
 
 In this model, the recipient species and the transconjugant species are treated as the same - namely, they have the same interactions with other species. As a default, the donor is also the same species as the recipient and transconjugant, with the same interactions as both. However, there is an option to set the donor and recipient to be different species with different interactions. Either way, the donor, recipient and transconjugants can have different susceptibilities to the drug to model the effects of receiving resistance genes.
 
@@ -22,7 +22,7 @@ $C\\in[0,1]$ `connectivity`: the connectivity between different species in the c
 
 ### Self-Inhibition & Interaction Strength
 $\\sigma$ `sigma`: the standard deviation of the normal distribution that the strength of the interactions between species is drawn from
-- the actual value of $\\alpha_{ij}$ given a value between -1 and +1 <br>
+- the actual value of $\\alpha_{ij}$ given a value between -1 and +1
 
 $s_i$ `self_inhibition`: a vector of the self inhibition rate, or effect of a species on itself (we assume each species competes to the same extent with members of their own species)
 - diagonal entries in the interaction matrix will be set to have the value $−s_i$
@@ -47,7 +47,7 @@ $P_m$ `P_m`: proportion of interactions that are positive, for assigning negativ
 
 ### Intrinsic Growth Rate
 Once the interaction matrix and species self-interaction is defined, we can then identify the species growth rate, $r_i$:
-- we assume the community has a linearly asymptotically stable equilibrium at $x_i \\approx \\text{instrinsic growth} \\in i$, where the default value `instrinsic_growth = 1` $\\pm$ some random noise
+- we assume the community has a linearly asymptotically stable equilibrium at $x_i \\approx \\text{instrinsic growth} \\in i$, where the default value `intrinsic_growth = 1` $\\pm$ some random noise
 - intrinsic growth can also be an array provided with `3 + n_species`, so that each community species has their own growth rate
 - the array `steady_state` is the length of the `3 + n_species` is made, with each of the values being around `intrinsic_growth`, with some random noise around the value
 - note that even if different intrinsic growth rates are provided for donor/recipient/transconjugant species, as they have the same interaction matrix parameters, they will have the same calculated $r$ values
@@ -62,3 +62,27 @@ The overall `drug_effect` is determined by the drug strength $p$ at time $t$, as
 The effect of drug perturbation on the model is time-dependent, where the drug is introduced to the system at `t_drug` and removed at `drug_recovery`. The strength of the drug $p$ is then set as an array, `drug_time`. The array is set to `0` at `t < t_drug & t > t_drug_recovery` and set to `drug_level` at `t_drug < t < t_drug_recovery`.
 
 At each timepoint `t`, `drug_time` is then indexed and multiplied by the `susceptibility` for each species.
+
+### Drug Strength
+The drug strength $p$ is given as a proportion on a scale of $0$ to $1$ to be able to modulate the strength of the perturbation.
+
+### Susceptibility
+Each species then can have varying susceptibilities $\\epsilon$ to the drug provided, including the donor, recipient and transconjugant species. In the below example, the transconjugant species has the same susceptibility as recipient, unless the donor has a low susceptibility, in which case it takes the 'donated' antibiotic resistance gene which confers greater resistance.
+
+## Modelling Conjugation
+
+he donor and recipient are inoculated at `t_dr`, which can be any time later than `t = 0`. Both when running with an equilibrium step and when running without one and `t < t_dr`; the donor, recipient and transconjugant values are set to 0. During this time, the `plasmid_transfer` term $\\gamma=0$ also ensures that no conjugation occurs. Afterwards, when `t > t_dr`, the population density for the community calculated by the ODE solver is carried forward, but the donor and recipient values are taken from the `x0` value inputted by the user.
+
+To model conjugation, the system of equations uses $\\gamma$ for only the recipient and transconjugant species. This float value `plasmid_transfer` is removed from the recipient population density, and is added to the transconjugant population density values. The final number in the transconjugant population is then used to measure the conjugation that has occurred. There are then two methods that can be used to determine plasmid transfer.
+
+### Simple Conjugation
+
+The `simple` method takes `conjugation_rate` $\\Gamma$ and determines the plasmid_transfer rate: $$\\gamma=x_\\text{recipients}[\\Gamma(x_\\text{donors}+x_\\text{transconjugants})]$$
+
+This therefore takes into account the number of donor and transconjugants that can donate the plasmid, and the number of transconjugants that could receive it - accounting for physical number and potential spatial limitations of coming into contact and donating the plasmid.
+
+### Spatial Competition on Conjugation
+
+The second method `proportion` also takes into account any other species in the community, and any spatial inhibition they may provide to conjugation. Even if species don't have any interaction via the interaction matrix, there should be an effect on conjugation rate due to the competition for space, and the limited ability for the donor to physically contact the recipient. The method takes `conjugation_rate` $\\Gamma$ and determines the `plasmid_transfer` rate: $$\\gamma=x_\\text{recipients}[\\Gamma(x_\\text{donors}+x_\\text{transconjugants})]\\times\\rho\\times\\frac{1}{\\lambda}$$ where $\\rho = \\text{prop}\\_\\text{donor + transconjugant} \\times \\text{prop}\\_\\text{recipient}$
+
+This method takes the simple `plasmid_transfer` rate and multiplies it by the proportion of cells in the population that can donate the plasmid and the proportion of cells in the population that can receive the plasmid. Therefore, the more cells there are the community, the lower the proportion of donors and recipients, and the less likely there are to come into contact with each other to allow conjugation to occur, even if there are high numbers of donor and recipient cells. This method is modulated by `prop_strength` $\\lambda\\in[0,1]$. The user entered value is then rescaled to the range $\\lambda\\in[\\rho,1]$ to prevent a divide by 0 error and take into account the strength of the effect.
