@@ -56,3 +56,9 @@ Once the interaction matrix and species self-interaction is defined, we can then
 
 
 ## Drug Perturbation
+
+The overall `drug_effect` is determined by the drug strength $p$ at time $t$, as well as the `susceptibility` $\\epsilon$ of each species to the drug. The `drug_effect` term calculated is subtracted from each species' population density to model the reduced population growth of a species perturbed by a drug.
+
+The effect of drug perturbation on the model is time-dependent, where the drug is introduced to the system at `t_drug` and removed at `drug_recovery`. The strength of the drug $p$ is then set as an array, `drug_time`. The array is set to `0` at `t < t_drug & t > t_drug_recovery` and set to `drug_level` at `t_drug < t < t_drug_recovery`.
+
+At each timepoint `t`, `drug_time` is then indexed and multiplied by the `susceptibility` for each species.
