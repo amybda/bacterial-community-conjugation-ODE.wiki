@@ -53,3 +53,6 @@ Once the interaction matrix and species self-interaction is defined, we can then
 - note that even if different intrinsic growth rates are provided for donor/recipient/transconjugant species, as they have the same interaction matrix parameters, they will have the same calculated $r$ values
 - $r$ is then found by a matrix multiplication of $\\alpha$ and `steady_state`
 - this introduces a trade-off in growth strategies, with species investing either in their own intrinsic growth rate or growth via cooperation with others, reducing unrealistic explosive behavior in highly cooperative communities
+
+
+## Drug Perturbation
