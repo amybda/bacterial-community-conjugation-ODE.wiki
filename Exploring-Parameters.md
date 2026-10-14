@@ -47,12 +47,12 @@ $P_m$ `P_m`: proportion of interactions that are positive, for assigning negativ
 
 ### Intrinsic Growth Rate
 Once the interaction matrix and species self-interaction is defined, we can then identify the species growth rate, $r_i$:
-- we assume the community has a linearly asymptotically stable equilibrium at $x_i \\approx \\text{instrinsic growth} \\in i$, where the default value `intrinsic_growth = 1` $\\pm$ some random noise
+- we assume the community has a linearly asymptotically stable equilibrium at $x_i \\approx \\text{intrinsic growth} \\in i$, where the default value `intrinsic_growth = 1` $\\pm$ some random noise
 - intrinsic growth can also be an array provided with `3 + n_species`, so that each community species has their own growth rate
 - the array `steady_state` is the length of the `3 + n_species` is made, with each of the values being around `intrinsic_growth`, with some random noise around the value
 - note that even if different intrinsic growth rates are provided for donor/recipient/transconjugant species, as they have the same interaction matrix parameters, they will have the same calculated $r$ values
 - $r$ is then found by a matrix multiplication of $\\alpha$ and `steady_state`
-- this introduces a trade-off in growth strategies, with species investing either in their own intrinsic growth rate or growth via cooperation with others, reducing unrealistic explosive behavior in highly cooperative communities
+- this introduces a trade-off in growth strategies, with species investing either in their own intrinsic growth rate or growth via cooperation with others, reducing unrealistic explosive behaviour in highly cooperative communities
 
 
 ## Drug Perturbation
@@ -71,7 +71,7 @@ Each species then can have varying susceptibilities $\\epsilon$ to the drug prov
 
 ## Modelling Conjugation
 
-he donor and recipient are inoculated at `t_dr`, which can be any time later than `t = 0`. Both when running with an equilibrium step and when running without one and `t < t_dr`; the donor, recipient and transconjugant values are set to 0. During this time, the `plasmid_transfer` term $\\gamma=0$ also ensures that no conjugation occurs. Afterwards, when `t > t_dr`, the population density for the community calculated by the ODE solver is carried forward, but the donor and recipient values are taken from the `x0` value inputted by the user.
+The donor and recipient are inoculated at `t_dr`, which can be any time later than `t = 0`. Both when running with an equilibrium step and when running without one and `t < t_dr`; the donor, recipient and transconjugant values are set to 0. During this time, the `plasmid_transfer` term $\\gamma=0$ also ensures that no conjugation occurs. Afterwards, when `t > t_dr`, the population density for the community calculated by the ODE solver is carried forward, but the donor and recipient values are taken from the `x0` value inputted by the user.
 
 To model conjugation, the system of equations uses $\\gamma$ for only the recipient and transconjugant species. This float value `plasmid_transfer` is removed from the recipient population density, and is added to the transconjugant population density values. The final number in the transconjugant population is then used to measure the conjugation that has occurred. There are then two methods that can be used to determine plasmid transfer.
 
