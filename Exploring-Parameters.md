@@ -6,6 +6,16 @@ In this model, the recipient species and the transconjugant species are treated 
 
 The starting species density `x0` is a parameter entered as an array with `3 + n_species` entries. Species (including donor and recipient when 'spiked in') are likely not to remain at the starting density, as the system will always try to tend to equilibrium based on the ODEs. This may not reflect real experimental behaviour, where species may remain in stationary phase at the OD they are introduced at.
 
+#### The Crowding Effect
+This model also incorporates a term for the crowding effect, which incorporates competition for resources in a closed system, not just the direct interaction effects of species upon each other.
+$$m_i = m_{0} + d x_i^\delta, \delta\in(0,\infty)$$
+where
+- $m_0$ is the initial mortality of the species (if $m_0=0$ then intraspecific competition is 100% density-dependent), given in this model as $0.001$
+- $d$ is the density-dependent factor, given as $0.01$
+- note that $0 < m_0 + d \\geq 1$
+- $\delta$ is the strentgh of the effect of the population density, given as $1$
+The crowding effect strongly inhibits the growth of species in the population if the population densities are too high, with a stronger and more consistent effect that simply using interaction strengths. The model allows you to turn this effect off, which you can do in the overall `Run Model` tab, but is generally kept on to more closely follow real-world effects.
+
 
 ## Building the Interaction Matrix
 
