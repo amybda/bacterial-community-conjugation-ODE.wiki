@@ -12,7 +12,7 @@ To construct this programme, we used some of Laura's code, in combination with i
 - [Horizontal gene transfer and ecological interactions jointly control microbiome stability (2022)](https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3001847#sec008)
 
 The equation used here to model growth is:
-$$\frac{dx_i(t)}{dt} = x_i(t) \left(r_i \sum_j \alpha_{ij}x_j(t) + \epsilon_i p(t) \right) + \gamma$$ 
+$$\frac{dx_i(t)}{dt} = x_i(t) \left(r_i \sum_j \alpha_{ij}x_j(t) + \epsilon_i p(t) - m_i \right) + \gamma$$ 
 where:
 - $\frac{dx_i(t)}{dt}$ is the change in community density
 - $x(t)$ is a vector containing the densities of all the populations $1,...,n$ at time $t$
@@ -20,4 +20,5 @@ where:
 - $\alpha$ is an $n \times n$ matrix of interaction coefficients, with self-inhibition (or growth) vector $s_i(x)$ as the diagonal matrix
 - $\epsilon$ is the susceptibility of a species to the perturbation (in this case the drug)
 - $p$ is the overall strength of the perturbation introduced
+- $m_i$ is the crowding effect rate for species $i$
 - $\gamma$ is the term considering plasmid transfer, and how that affects the population (ie. changing some cells from recipients to transconjugants)
