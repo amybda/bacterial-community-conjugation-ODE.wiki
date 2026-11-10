@@ -3,10 +3,11 @@ Once the parameters of the model to set things up as described, and the interact
 $$ 
 \begin{bmatrix} dDdt \\\ dRdt \\\ dTdt \\\ dC_1dt \\\ ... \end{bmatrix} = 
 \begin{bmatrix} dX_Ddt \\\ dX_Rdt \\\ dX_Tdt \\\ dX_{C_1}dt \\\ ... \end{bmatrix} - 
-\begin{bmatrix} \epsilon_Dp(t) \\\ \epsilon_Rp(t) \\\ \epsilon_Tp(t) \\\ \epsilon_{C_1}p(t) \\\ ... \end{bmatrix} + 
+\begin{bmatrix} \mathbf{X}_Dm_D \\\ \mathbf{X}_Rm_R \\\ \mathbf{X}_Tm_T \\\ \mathbf{X}_{C_1}m_{C_1} \\\ ... \end{bmatrix} -
+\begin{bmatrix} \mathbf{X}_D\epsilon_Dp(t) \\\ \mathbf{X}_R\epsilon_Rp(t) \\\ \mathbf{X}_T\epsilon_Tp(t) \\\ \mathbf{X}_{C_1}\epsilon_{C_1}p(t) \\\ ... \end{bmatrix} + 
 \begin{bmatrix} 0 \\\ - \gamma \\\ \gamma \\\ 0 \\\ ... \end{bmatrix}
 $$
 
-where $$dXdt = X \left[ r + (\mathbf{\alpha} \times \mathbf{\overrightarrow{X}}) \right]$$
+where $$dXdt = \mathbf{X} \left[ r + (\mathbf{\alpha} \times \mathbf{X}) \right]$$
 
 `solve_ivp` outputs the array of every timestep a calculation was done, as well as `(t_end + 1) x n_species` array with the population density for each species at each timepoint. This can be used for further analysis and graphing to view the outputs. 
