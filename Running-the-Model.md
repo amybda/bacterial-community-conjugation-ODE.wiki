@@ -8,6 +8,6 @@ $$
 \begin{bmatrix} 0 \\\ - \gamma \\\ \gamma \\\ 0 \\\ ... \end{bmatrix}
 $$
 
-where $$dXdt = \mathbf{X} \left[ r + (\mathbf{\alpha} \times \mathbf{X}) \right]$$
+where $$dXdt = \mathbf{X} \left[ r + (\mathbf{\alpha} \times \mathbf{X}) \right]$$ and $$\mathbf{m} = 0.001 + 0.01\mathbf{X}$$
 
 `solve_ivp` outputs the array of every timestep a calculation was done, as well as `(t_end + 1) x n_species` array with the population density for each species at each timepoint. This can be used for further analysis and graphing to view the outputs. 
