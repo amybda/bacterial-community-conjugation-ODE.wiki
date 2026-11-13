@@ -1,4 +1,4 @@
-Once the parameters of the model to set things up as described, and the interaction matrix and growth rates have been calculated, the system of ODEs can be solved. The `scipy` function `solve_ivp()` is used from `t_start < t < t_end` to solve the system of equations:
+Once the parameters of the model have been set up, and the interaction matrix and growth rates have been calculated, the system of ODEs can be solved. The `scipy` function `solve_ivp()` is used from `t_start < t < t_end` to solve the system of equations:
 
 $$ 
 \begin{bmatrix} dDdt \\\ dRdt \\\ dTdt \\\ dC_1dt \\\ ... \end{bmatrix} = 
