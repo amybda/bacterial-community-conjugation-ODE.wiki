@@ -41,6 +41,7 @@ $s_i$ `self_inhibition`: the self inhibition rate of species $i$, or effect of a
 donors, recipients, and transconjugant parameters
 - between the recipients and transconjugants (and typically the donor), the interaction strength will be set to be the same for all entries
 - additionally the interaction matrix entries between the recipient and transconjugant (and typically the donor) will be the same as the self-inhibition value
+- you also have the choice to constrain the donor, recipient and transconjugant values to reduce variability - it will ensure that community has a roughly greater or equal impact on them than they have on the community
 
 ### Proportion of Positive Interactions
 $P_m$ `P_m`: proportion of interactions that are positive, for assigning negative and positive interactions
